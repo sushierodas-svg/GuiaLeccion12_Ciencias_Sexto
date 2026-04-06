@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colegio Escolaris - Los Nutrientes</title>
+    <!-- Tailwind CSS para diseño rápido y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de colores del Colegio Escolaris -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        escDarkBlue: '#244b5a',
+                        escOrange: '#db6015',
+                        escYellow: '#f7be00',
+                        escRed: '#993921',
+                        escLightBlue: '#f0f8ff',
+                        escWhite: '#ffffff'
+                    },
+                    fontFamily: {
+                        sans: ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados y animaciones */
+        body { margin: 0; padding: 0; overflow: hidden; background-color: #f0f8ff; }
+        
+        .slide {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+            height: 100%;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+        
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Ocultar scrollbar para un look más limpio, pero permitir scroll */
+        .slide::-webkit-scrollbar {
+            width: 8px;
+        }
+        .slide::-webkit-scrollbar-track {
+            background: #f0f8ff; 
+            border-radius: 10px;
+        }
+        .slide::-webkit-scrollbar-thumb {
+            background: #244b5a; 
+            border-radius: 10px;
+        }
+
+        .btn-interact {
+            transition: all 0.2s;
+        }
+        .btn-interact:active {
+            transform: scale(0.95);
+        }
+
+        /* Navegación lateral */
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background-color: #db6015;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            z-index: 50;
+            transition: all 0.2s;
+            border: none;
+        }
+        
+        .nav-arrow:hover { background-color: #b54d10; transform: translateY(-50%) scale(1.1); }
+        .nav-arrow:active { transform: translateY(-50%) scale(0.95); }
+        .nav-arrow:disabled { background-color: #ccc; cursor: not-allowed; transform: translateY(-50%); opacity: 0.5; }
+        
+        #prev-arrow { left: 10px; }
+        #next-arrow { right: 10px; }
+
+        @media (min-width: 768px) {
+            #prev-arrow { left: 20px; }
+            #next-arrow { right: 20px; }
+            .slide { padding: 3rem; }
+        }
+
+        /* SVG Icons Colors */
+        .icon-color { fill: currentColor; }
+    </style>
+</head>
+<body class="text-escDarkBlue antialiased h-screen w-screen flex justify-center items-center">
+
+    <!-- Contenedor Principal (Simula el libro/presentación) -->
+    <div class="relative w-full max-w-5xl h-full md:h-[90%] md:max-h-[800px] bg-escWhite md:rounded-3xl md:shadow-2xl overflow-hidden flex flex-col">
+        
+        <!-- HEADER PEQUEÑO FIJO -->
+        <div class="bg-escDarkBlue text-escWhite px-6 py-3 flex justify-between items-center shrink-0 shadow-md z-10">
+            <div class="flex items-center gap-2">
+                <svg class="w-6 h-6 text-escYellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                <span class="font-bold text-sm tracking-wide">COLEGIO ESCOLARIS</span>
+            </div>
+            <div class="text-sm opacity-80 font-medium bg-escOrange px-3 py-1 rounded-full">
+                Ciencias Naturales • 6° Primaria
+            </div>
+        </div>
+
+        <!-- AREA DE DIAPOSITIVAS -->
+        <div id="slides-container" class="relative flex-1 w-full overflow-hidden">
+
+            <!-- 1️⃣ PORTADA MOTIVADORA -->
+            <div class="slide active" id="slide-0">
+                <div class="flex-1 flex flex-col items-center justify-center text-center">
+                    <div class="bg-escYellow text-escDarkBlue font-bold px-4 py-1 rounded-full text-sm mb-6 uppercase tracking-wider">
+                        Lección 12
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-extrabold mb-4 text-escDarkBlue">Los Nutrientes</h1>
+                    <h2 class="text-xl md:text-2xl text-escOrange font-medium mb-8">¡Descubre la energía que mueve tu cuerpo!</h2>
+                    
+                    <div class="w-48 h-48 md:w-64 md:h-64 mb-8 bg-escLightBlue rounded-full flex items-center justify-center p-6 shadow-inner">
+                        <!-- Icono SVG de un cuerpo con comida/energía -->
+                        <svg viewBox="0 0 24 24" class="w-full h-full text-escOrange" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    
+                    <p class="text-lg md:text-xl max-w-2xl text-gray-600">
+                        ¿Estás listo para conocer qué hay dentro de tus alimentos y cómo te ayudan a crecer fuerte e inteligente?
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2️⃣ OBJETIVOS DE APRENDIZAJE -->
+            <div class="slide" id="slide-1">
+                <div class="flex-1 flex flex-col">
+                    <h2 class="text-3xl md:text-4xl font-bold text-escDarkBlue border-b-4 border-escOrange pb-2 mb-8 inline-block self-start">
+                        ¿Qué aprenderemos hoy?
+                    </h2>
+                    
+                    <div class="flex-1 flex flex-col justify-center gap-6 max-w-3xl mx-auto w-full">
+                        <div class="bg-escLightBlue p-6 rounded-2xl flex items-center gap-6 shadow-sm border-l-8 border-escOrange">
+                            <div class="bg-white p-3 rounded-full shadow text-escOrange">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                            </div>
+                            <p class="text-xl font-medium">Identificar qué son los nutrientes y dónde encontrarlos.</p>
+                        </div>
+                        
+                        <div class="bg-escLightBlue p-6 rounded-2xl flex items-center gap-6 shadow-sm border-l-8 border-escYellow">
+                            <div class="bg-white p-3 rounded-full shadow text-escYellow">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                            </div>
+                            <p class="text-xl font-medium">Clasificar los nutrientes en dos grandes grupos.</p>
+                        </div>
+
+                        <div class="bg-escLightBlue p-6 rounded-2xl flex items-center gap-6 shadow-sm border-l-8 border-escDarkBlue">
+                            <div class="bg-white p-3 rounded-full shadow text-escDarkBlue">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                            </div>
+                            <p class="text-xl font-medium">Comprender por qué una alimentación balanceada cuida nuestra salud.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3️⃣ ACTIVACIÓN DE CONOCIMIENTOS PREVIOS -->
+            <div class="slide" id="slide-2">
+                <div class="flex-1 flex flex-col items-center text-center justify-center">
+                    <h2 class="text-3xl font-bold text-escDarkBlue mb-6">Pensemos un momento... 🤔</h2>
+                    
+                    <div class="bg-escLightBlue p-8 rounded-3xl mb-8 max-w-2xl border-2 border-dashed border-escOrange">
+                        <p class="text-2xl font-medium mb-6">¿Alguna vez te has preguntado por qué comes?</p>
+                        <div class="flex flex-col md:flex-row gap-4 justify-center">
+                            <button onclick="activarConocimiento(this)" class="btn-interact bg-white text-escDarkBlue border-2 border-escDarkBlue px-6 py-4 rounded-xl font-bold text-lg hover:bg-escDarkBlue hover:text-white">
+                                🍕 Solo para quitarme el hambre
+                            </button>
+                            <button onclick="activarConocimiento(this)" class="btn-interact bg-white text-escDarkBlue border-2 border-escDarkBlue px-6 py-4 rounded-xl font-bold text-lg hover:bg-escDarkBlue hover:text-white">
+                                🔋 Para tener energía y crecer
+                            </button>
+                        </div>
+                        <p id="feedback-activacion" class="mt-6 text-lg font-bold text-escOrange hidden">
+                            ¡Exacto! Comer va mucho más allá de llenar el estómago. ¡Vamos a descubrirlo!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4️⃣ PALABRAS CLAVE -->
+            <div class="slide" id="slide-3">
+                <div class="flex-1 flex flex-col">
+                    <h2 class="text-3xl md:text-4xl font-bold text-escDarkBlue border-b-4 border-escOrange pb-2 mb-8 inline-block self-start">
+                        Palabras Clave
+                    </h2>
+                    <p class="text-lg mb-8 text-gray-600">Conoce estos conceptos antes de empezar nuestra aventura.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 flex-1">
+                        <!-- Card 1 -->
+                        <div class="bg-white border-2 border-escLightBlue rounded-2xl p-6 shadow-lg flex flex-col items-center text-center transform hover:-translate-y-2 transition-transform">
+                            <div class="w-16 h-16 bg-escYellow rounded-full flex items-center justify-center mb-4 text-3xl">🧩</div>
+                            <h3 class="text-2xl font-bold text-escDarkBlue mb-2">Nutriente</h3>
+                            <p class="text-gray-700">Sustancia química que se encuentra en los alimentos y que nuestro cuerpo necesita para funcionar, crecer y repararse.</p>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="bg-white border-2 border-escLightBlue rounded-2xl p-6 shadow-lg flex flex-col items-center text-center transform hover:-translate-y-2 transition-transform">
+                            <div class="w-16 h-16 bg-escOrange text-white rounded-full flex items-center justify-center mb-4 text-3xl">🔥</div>
+                            <h3 class="text-2xl font-bold text-escDarkBlue mb-2">Caloría</h3>
+                            <p class="text-gray-700">Es la unidad con la que medimos la <b>energía</b> que nos aportan los alimentos. ¡Es el combustible del cuerpo!</p>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="bg-white border-2 border-escLightBlue rounded-2xl p-6 shadow-lg flex flex-col items-center text-center transform hover:-translate-y-2 transition-transform">
+                            <div class="w-16 h-16 bg-escRed text-white rounded-full flex items-center justify-center mb-4 text-3xl">⚙️</div>
+                            <h3 class="text-2xl font-bold text-escDarkBlue mb-2">Digestión</h3>
+                            <p class="text-gray-700">El proceso mediante el cual nuestro cuerpo "rompe" los alimentos para poder sacar sus nutrientes y absorberlos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5️⃣ CONTENIDO PRINCIPAL - Intro -->
+            <div class="slide" id="slide-4">
+                <div class="flex-1 flex flex-col items-center text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-escDarkBlue mb-6">¿Qué son exactamente los nutrientes?</h2>
+                    
+                    <div class="bg-escLightBlue rounded-3xl p-8 max-w-4xl w-full flex flex-col md:flex-row items-center gap-8 shadow-sm">
+                        <div class="flex-1 text-left">
+                            <p class="text-xl mb-4 leading-relaxed text-gray-800">
+                                Imagina que tu cuerpo es una <b>máquina perfecta</b>, o como la construcción de un gran edificio.
+                            </p>
+                            <p class="text-xl leading-relaxed text-gray-800">
+                                Para funcionar, moverse y construirse, necesita materiales. Esos materiales no se producen por arte de magia; <b>los obtenemos de los alimentos que comemos diariamente</b>. 
+                            </p>
+                            <div class="mt-6 bg-escYellow p-4 rounded-xl text-escDarkBlue font-bold text-lg">
+                                Hay dos grandes equipos de nutrientes: Los Macronutrientes y los Micronutrientes.
+                            </div>
+                        </div>
+                        <div class="w-48 h-48 bg-white rounded-full flex items-center justify-center text-6xl shadow-inner shrink-0 border-4 border-escOrange">
+                            🧱👷
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5️⃣ CONTENIDO PRINCIPAL - Macros -->
+            <div class="slide" id="slide-5">
+                <div class="flex-1 flex flex-col">
+                    <h2 class="text-3xl font-bold text-escDarkBlue mb-2">El Equipo Grande: Macronutrientes</h2>
+                    <p class="text-lg text-gray-600 mb-6">Los necesitamos en <b>grandes cantidades</b> porque nos dan la energía principal y la estructura.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 flex-1">
+                        <div class="bg-escLightBlue p-5 rounded-2xl border-t-8 border-escOrange shadow flex flex-col">
+                            <div class="text-4xl mb-2">🍞🍝</div>
+                            <h3 class="text-xl font-bold text-escDarkBlue mb-2">Carbohidratos</h3>
+                            <p class="text-sm text-gray-700 flex-1">Son nuestra fuente de <b>energía rápida</b>. Es como la gasolina para un carro. Ideal para jugar y correr.</p>
+                            <p class="text-xs font-bold text-escOrange mt-2">Ej: Pan, pasta, arroz, frutas.</p>
+                        </div>
+                        
+                        <div class="bg-escLightBlue p-5 rounded-2xl border-t-8 border-escRed shadow flex flex-col">
+                            <div class="text-4xl mb-2">🥚🥩</div>
+                            <h3 class="text-xl font-bold text-escDarkBlue mb-2">Proteínas</h3>
+                            <p class="text-sm text-gray-700 flex-1">Son los <b>ladrillos</b> del cuerpo. Ayudan a construir y reparar músculos, piel y cabello.</p>
+                            <p class="text-xs font-bold text-escRed mt-2">Ej: Carne, pollo, huevos, frijoles.</p>
+                        </div>
+
+                        <div class="bg-escLightBlue p-5 rounded-2xl border-t-8 border-escYellow shadow flex flex-col">
+                            <div class="text-4xl mb-2">🥑🥜</div>
+                            <h3 class="text-xl font-bold text-escDarkBlue mb-2">Grasas (Lípidos)</h3>
+                            <p class="text-sm text-gray-700 flex-1">Son nuestra <b>reserva de energía</b> a largo plazo y protegen nuestros órganos para mantener el calor.</p>
+                            <p class="text-xs font-bold text-[#b8860b] mt-2">Ej: Aguacate, nueces, aceite de oliva.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5️⃣ CONTENIDO PRINCIPAL - Micros -->
+            <div class="slide" id="slide-6">
+                <div class="flex-1 flex flex-col">
+                    <h2 class="text-3xl font-bold text-escDarkBlue mb-2">El Equipo Detallista: Micronutrientes</h2>
+                    <p class="text-lg text-gray-600 mb-6">Los necesitamos en <b>pequeñas cantidades</b>, pero son vitales para que la máquina no se descomponga.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 flex-1">
+                        <div class="bg-white p-5 rounded-2xl border-2 border-escLightBlue shadow flex flex-col">
+                            <div class="text-4xl mb-2">🥦🍊</div>
+                            <h3 class="text-xl font-bold text-escDarkBlue mb-2">Vitaminas</h3>
+                            <p class="text-sm text-gray-700 flex-1">Son los directores de orquesta. Regulan procesos, ayudan a la vista, suben defensas y sanan heridas.</p>
+                            <p class="text-xs font-bold text-green-600 mt-2">Se encuentran en frutas y verduras.</p>
+                        </div>
+                        
+                        <div class="bg-white p-5 rounded-2xl border-2 border-escLightBlue shadow flex flex-col">
+                            <div class="text-4xl mb-2">🥛🧂</div>
+                            <h3 class="text-xl font-bold text-escDarkBlue mb-2">Minerales</h3>
+                            <p class="text-sm text-gray-700 flex-1">Elementos de la tierra. El <b>Calcio</b> endurece los huesos y el <b>Hierro</b> transporta oxígeno en la sangre.</p>
+                            <p class="text-xs font-bold text-blue-600 mt-2">Ej: Lácteos, espinacas, carnes.</p>
+                        </div>
+
+                        <div class="bg-[#e0f2fe] p-5 rounded-2xl border-2 border-blue-300 shadow flex flex-col items-center text-center justify-center">
+                            <div class="text-5xl mb-2">💧</div>
+                            <h3 class="text-xl font-bold text-blue-800 mb-2">El Agua</h3>
+                            <p class="text-sm text-blue-900">Aunque no aporta energía, es el medio donde ocurre TODA la vida en nuestro cuerpo. ¡Somos 60% agua!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6️⃣ EXPLORACIÓN VISUAL -->
+            <div class="slide" id="slide-7">
+                <div class="flex-1 flex flex-col items-center">
+                    <h2 class="text-3xl font-bold text-escDarkBlue mb-2">Explorador del Plato Saludable</h2>
+                    <p class="text-lg text-gray-600 mb-6">Haz clic en cada parte del plato para descubrir qué nutrientes aporta.</p>
+                    
+                    <div class="flex flex-col md:flex-row gap-8 w-full max-w-4xl items-center">
+                        <!-- Gráfico interactivo -->
+                        <div class="relative w-64 h-64 md:w-80 md:h-80 bg-escLightBlue rounded-full shadow-xl border-8 border-white overflow-hidden shrink-0 grid grid-cols-2 grid-rows-2 gap-1 p-1">
+                            
+                            <!-- Vegetales / Vitaminas -->
+                            <button onclick="mostrarExploracion('vegetales')" class="btn-interact bg-green-400 hover:bg-green-500 rounded-tl-full flex items-center justify-center text-3xl transition-colors">
+                                🥗
+                            </button>
+                            <!-- Proteína -->
+                            <button onclick="mostrarExploracion('proteina')" class="btn-interact bg-red-400 hover:bg-red-500 rounded-tr-full flex items-center justify-center text-3xl transition-colors">
+                                🍗
+                            </button>
+                            <!-- Carbohidratos -->
+                            <button onclick="mostrarExploracion('carbos')" class="btn-interact bg-yellow-400 hover:bg-yellow-500 rounded-bl-full flex items-center justify-center text-3xl transition-colors">
+                                🍚
+                            </button>
+                            <!-- Grasas -->
+                            <button onclick="mostrarExploracion('grasas')" class="btn-interact bg-orange-300 hover:bg-orange-400 rounded-br-full flex items-center justify-center text-3xl transition-colors">
+                                🥑
+                            </button>
+                            
+                            <!-- Centro del plato -->
+                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-white rounded-full flex items-center justify-center text-escDarkBlue font-bold shadow-md">
+                                ¡Clic!
+                            </div>
+                        </div>
+
+                        <!-- Panel de información -->
+                        <div id="panel-exploracion" class="flex-1 bg-white border-2 border-escOrange rounded-2xl p-6 shadow-lg min-h-[200px] flex items-center justify-center text-center">
+                            <p class="text-xl text-gray-500 font-medium italic">
+                                👆 Toca una de las secciones del plato de la izquierda para explorar...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7️⃣ ACTIVIDAD DE COMPRENSIÓN -->
+            <div class="slide" id="slide-8">
+                <div class="flex-1 flex flex-col items-center">
+                    <div class="bg-escYellow text-escDarkBlue font-bold px-4 py-1 rounded-full text-sm mb-4">Actividad 1</div>
+                    <h2 class="text-3xl font-bold text-escDarkBlue mb-6 text-center">¿Cuál me da energía rápida?</h2>
+                    
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-lg w-full max-w-3xl border-2 border-escLightBlue">
+                        <p class="text-xl font-medium mb-6 text-center">
+                            Acabas de despertar y necesitas energía rápida para salir a jugar recreo. ¿Qué nutriente es el especialista en esto?
+                        </p>
+                        
+                        <div class="flex flex-col space-y-4">
+                            <button onclick="verificarComprension(this, false, 'Las vitaminas (manzana) son geniales para no enfermarte, pero no son la fuente principal de energía rápida. ¡Intenta de nuevo!')" class="btn-interact w-full p-4 rounded-xl border-2 border-gray-300 text-left text-lg font-bold hover:bg-gray-50 transition-colors flex items-center gap-4">
+                                <span class="text-3xl">🍎</span> Vitaminas
+                            </button>
+                            
+                            <button onclick="verificarComprension(this, true, '¡Correcto! Los carbohidratos son tu gasolina inmediata.')" class="btn-interact w-full p-4 rounded-xl border-2 border-gray-300 text-left text-lg font-bold hover:bg-gray-50 transition-colors flex items-center gap-4">
+                                <span class="text-3xl">🍞</span> Carbohidratos
+                            </button>
+
+                            <button onclick="verificarComprension(this, false, 'Las proteínas (huevo) son ladrillos para crecer músculos, pero no dan energía tan rápido. ¡Intenta de nuevo!')" class="btn-interact w-full p-4 rounded-xl border-2 border-gray-300 text-left text-lg font-bold hover:bg-gray-50 transition-colors flex items-center gap-4">
+                                <span class="text-3xl">🥚</span> Proteínas
+                            </button>
+                        </div>
+
+                        <!-- Feedback Box -->
+                        <div id="feedback-comprension" class="mt-6 p-4 rounded-xl hidden text-lg font-medium text-center">
+                            <!-- Feedback se inserta aquí -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8️⃣ JUEGO EDUCATIVO -->
+            <div class="slide" id="slide-9">
+                <div class="flex-1 flex flex-col items-center">
+                    <div class="bg-escOrange text-white font-bold px-4 py-1 rounded-full text-sm mb-2">Juego Interactivo</div>
+                    <h2 class="text-3xl font-bold text-escDarkBlue mb-2">Clasificador de Nutrientes</h2>
+                    <p class="text-gray-600 mb-6 text-center">Observa el alimento y decide si es un Macronutriente o un Micronutriente.</p>
+
+                    <div class="w-full max-w-2xl bg-escLightBlue rounded-3xl p-6 md:p-8 flex flex-col items-center shadow-inner relative">
+                        
+                        <!-- Elemento a clasificar -->
+                        <div id="juego-item" class="w-32 h-32 bg-white rounded-full shadow-lg flex items-center justify-center text-6xl mb-6 transform transition-transform animate-bounce">
+                            🥑
+                        </div>
+                        <h3 id="juego-nombre" class="text-2xl font-bold text-escDarkBlue mb-8">Aguacate (Grasas)</h3>
+
+                        <!-- Botones de clasificación -->
+                        <div class="flex gap-4 w-full justify-center">
+                            <button onclick="jugarClasificador('macro')" class="btn-interact flex-1 max-w-[200px] bg-escOrange text-white font-bold py-4 px-6 rounded-xl text-lg shadow-md hover:bg-orange-700">
+                                📦 Macronutriente
+                            </button>
+                            <button onclick="jugarClasificador('micro')" class="btn-interact flex-1 max-w-[200px] bg-escYellow text-escDarkBlue font-bold py-4 px-6 rounded-xl text-lg shadow-md hover:bg-yellow-500">
+                                🔬 Micronutriente
+                            </button>
+                        </div>
+
+                        <!-- Mensaje Feedback -->
+                        <div id="juego-feedback" class="absolute bottom-2 left-0 right-0 text-center font-bold text-lg opacity-0 transition-opacity">
+                            ¡Correcto!
+                        </div>
+
+                        <!-- Progreso -->
+                        <div class="mt-8 flex gap-2">
+                            <div id="dot-1" class="w-3 h-3 rounded-full bg-escDarkBlue"></div>
+                            <div id="dot-2" class="w-3 h-3 rounded-full bg-gray-300"></div>
+                            <div id="dot-3" class="w-3 h-3 rounded-full bg-gray-300"></div>
+                        </div>
+
+                        <!-- Pantalla Final del Juego -->
+                        <div id="juego-final" class="absolute inset-0 bg-escLightBlue rounded-3xl flex flex-col items-center justify-center p-6 hidden">
+                            <div class="text-6xl mb-4">🏆</div>
+                            <h3 class="text-2xl font-bold text-escDarkBlue mb-2">¡Excelente trabajo!</h3>
+                            <p class="text-center text-gray-700 mb-6">Clasificaste todos los nutrientes correctamente.</p>
+                            <button onclick="reiniciarJuego()" class="bg-escDarkBlue text-white font-bold py-2 px-6 rounded-full hover:bg-blue-900">
+                                Jugar de nuevo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9️⃣ APLICACIÓN PRÁCTICA -->
+            <div class="slide" id="slide-10">
+                <div class="flex-1 flex flex-col">
+                    <h2 class="text-3xl md:text-4xl font-bold text-escDarkBlue border-b-4 border-escOrange pb-2 mb-6 inline-block self-start">
+                        Ponlo en práctica 🧠
+                    </h2>
+                    
+                    <div class="bg-white rounded-2xl shadow-lg border-l-8 border-escDarkBlue p-6 flex flex-col md:flex-row gap-6 items-center">
+                        <div class="w-32 h-32 bg-gray-100 rounded-full flex items-center justify-center text-5xl shrink-0">
+                            ⚽
+                        </div>
+                        <div>
+                            <p class="text-xl text-gray-800 mb-4">
+                                <b>Situación:</b> Mañana tienes la final del torneo de fútbol del colegio Escolaris. Quieres asegurarte de tener mucha energía en el partido.
+                            </p>
+                            <p class="text-lg font-bold text-escDarkBlue mb-4">¿Cuál de estas cenas sería la mejor opción la noche anterior?</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex flex-col md:flex-row gap-4 flex-1">
+                        <div class="flex-1 bg-escLightBlue rounded-xl p-4 border-2 border-transparent hover:border-escOrange transition-colors cursor-pointer flex flex-col items-center text-center" onclick="verificarCaso(this, true)">
+                            <div class="text-5xl mb-2">🍝</div>
+                            <h3 class="font-bold text-lg">Opción A: Plato de Pasta</h3>
+                            <p class="text-sm text-gray-600 mt-2">Rico en carbohidratos.</p>
+                        </div>
+                        
+                        <div class="flex-1 bg-escLightBlue rounded-xl p-4 border-2 border-transparent hover:border-escOrange transition-colors cursor-pointer flex flex-col items-center text-center" onclick="verificarCaso(this, false)">
+                            <div class="text-5xl mb-2">🥗</div>
+                            <h3 class="font-bold text-lg">Opción B: Solo Ensalada Verde</h3>
+                            <p class="text-sm text-gray-600 mt-2">Rica en vitaminas y minerales.</p>
+                        </div>
+                    </div>
+
+                    <div id="caso-feedback" class="mt-4 p-4 rounded-xl text-center font-bold text-lg hidden"></div>
+                </div>
+            </div>
+
+            <!-- 🔟 REPASO FINAL -->
+            <div class="slide" id="slide-11">
+                <div class="flex-1 flex flex-col">
+                    <h2 class="text-3xl font-bold text-escDarkBlue text-center mb-6">Repaso Final Rápido ⚡</h2>
+                    
+                    <div class="flex-1 overflow-y-auto pr-2 flex flex-col gap-4">
+                        <!-- Pregunta 1 -->
+                        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                            <p class="font-bold text-lg mb-3">1. ¿Qué nutriente ayuda a construir músculos?</p>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="responderRepaso(this, false)" class="btn-interact px-4 py-2 bg-gray-100 rounded-lg text-gray-700 hover:bg-gray-200">Grasas</button>
+                                <button onclick="responderRepaso(this, true)" class="btn-interact px-4 py-2 bg-gray-100 rounded-lg text-gray-700 hover:bg-gray-200">Proteínas</button>
+                                <button onclick="responderRepaso(this, false)" class="btn-interact px-4 py-2 bg-gray-100 rounded-lg text-gray-700 hover:bg-gray-200">Vitaminas</button>
+                            </div>
+                        </div>
+
+                        <!-- Pregunta 2 -->
+                        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                            <p class="font-bold text-lg mb-3">2. El agua es un...</p>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="responderRepaso(this, false)" class="btn-interact px-4 py-2 bg-gray-100 rounded-lg text-gray-700 hover:bg-gray-200">Macronutriente</button>
+                                <button onclick="responderRepaso(this, true)" class="btn-interact px-4 py-2 bg-gray-100 rounded-lg text-gray-700 hover:bg-gray-200">Micronutriente</button>
+                            </div>
+                        </div>
+
+                        <!-- Pregunta 3 -->
+                        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                            <p class="font-bold text-lg mb-3">3. Las grasas sirven para...</p>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="responderRepaso(this, true)" class="btn-interact px-4 py-2 bg-gray-100 rounded-lg text-gray-700 hover:bg-gray-200">Guardar energía y proteger órganos</button>
+                                <button onclick="responderRepaso(this, false)" class="btn-interact px-4 py-2 bg-gray-100 rounded-lg text-gray-700 hover:bg-gray-200">Llevar oxígeno a la sangre</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1️⃣1️⃣ METACOGNICIÓN -->
+            <div class="slide" id="slide-12">
+                <div class="flex-1 flex flex-col items-center justify-center text-center">
+                    <h2 class="text-3xl font-bold text-escDarkBlue mb-2">Tu momento de brillar 🌟</h2>
+                    <p class="text-lg text-gray-600 mb-8">Reflexiona sobre lo que has aprendido hoy.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+                        <div class="bg-escLightBlue p-6 rounded-2xl flex flex-col text-left">
+                            <label class="font-bold text-xl text-escDarkBlue mb-3">¿Cuál fue el dato que más te sorprendió hoy?</label>
+                            <textarea class="w-full h-32 p-3 rounded-xl border-2 border-escOrange focus:outline-none focus:ring-2 focus:ring-escOrange resize-none" placeholder="Escribe aquí tu respuesta... (Para ti)"></textarea>
+                        </div>
+                        
+                        <div class="bg-escLightBlue p-6 rounded-2xl flex flex-col text-left">
+                            <label class="font-bold text-xl text-escDarkBlue mb-3">Nombra un alimento saludable que vas a comer más seguido:</label>
+                            <textarea class="w-full h-32 p-3 rounded-xl border-2 border-escYellow focus:outline-none focus:ring-2 focus:ring-escYellow resize-none" placeholder="Escribe aquí tu respuesta..."></textarea>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-6 italic">Estas respuestas son para tu propia reflexión mental.</p>
+                </div>
+            </div>
+
+            <!-- 1️⃣2️⃣ CIERRE Y RECONOCIMIENTO -->
+            <div class="slide" id="slide-13">
+                <div class="flex-1 flex flex-col items-center justify-center text-center relative overflow-hidden">
+                    <!-- Confetti background sim -->
+                    <div class="absolute inset-0 opacity-20 pointer-events-none text-4xl flex flex-wrap justify-around items-center content-around">
+                        <span>⭐</span><span>🎉</span><span>🍎</span><span>🏅</span><span>⭐</span><span>💪</span>
+                    </div>
+
+                    <div class="z-10 bg-white p-10 rounded-full shadow-2xl border-8 border-escYellow w-64 h-64 flex flex-col items-center justify-center mb-8 transform hover:scale-105 transition-transform">
+                        <div class="text-6xl text-escDarkBlue mb-2">🎓</div>
+                        <h2 class="font-bold text-2xl text-escDarkBlue tracking-widest">ESCOLARIS</h2>
+                        <div class="text-xs bg-escOrange text-white px-2 py-1 rounded-full mt-2 font-bold uppercase">Misión Cumplida</div>
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-escDarkBlue mb-4">¡Felicidades!</h1>
+                    <p class="text-xl md:text-2xl text-gray-700 max-w-2xl">
+                        Has completado la Lección 12. Ahora eres un experto en nutrientes y sabes cómo dar a tu cuerpo el mejor combustible.
+                    </p>
+                    <p class="mt-6 text-escOrange font-bold text-lg">¡Sigue aprendiendo y comiendo sano!</p>
+                </div>
+            </div>
+
+        </div> <!-- Fin de Slides Container -->
+
+        <!-- CONTROLES DE NAVEGACIÓN -->
+        <button id="prev-arrow" class="nav-arrow" onclick="changeSlide(-1)">❮</button>
+        <button id="next-arrow" class="nav-arrow" onclick="changeSlide(1)">❯</button>
+
+        <!-- FOOTER PROGRESS -->
+        <div class="bg-gray-100 h-2 w-full shrink-0">
+            <div id="progress-bar" class="h-full bg-escOrange transition-all duration-300 w-0"></div>
+        </div>
+
+    </div>
+
+    <!-- LOGICA JAVASCRIPT DIRECTA -->
+    <script>
+        // === NAVEGACIÓN ===
+        let currentSlide = 0;
+        const totalSlides = 14; // De 0 a 13
+        
+        const prevArrow = document.getElementById('prev-arrow');
+        const nextArrow = document.getElementById('next-arrow');
+        const progressBar = document.getElementById('progress-bar');
+
+        function updateNavigation() {
+            // Ocultar/Mostrar slides
+            document.querySelectorAll('.slide').forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            // Estado de flechas
+            prevArrow.disabled = currentSlide === 0;
+            nextArrow.disabled = currentSlide === totalSlides - 1;
+
+            // Ocultar visualmente la flecha izquierda en la primera diapositiva para que parezca portada
+            prevArrow.style.display = currentSlide === 0 ? 'none' : 'flex';
+            nextArrow.style.display = currentSlide === totalSlides - 1 ? 'none' : 'flex';
+
+            // Actualizar barra de progreso
+            const progress = ((currentSlide) / (totalSlides - 1)) * 100;
+            progressBar.style.width = `${progress}%`;
+            
+            // Scroll top container de las diapositivas
+            document.getElementById('slides-container').querySelectorAll('.slide')[currentSlide].scrollTop = 0;
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = 0;
+            if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+            updateNavigation();
+        }
+
+        // Inicializar
+        updateNavigation();
+
+        // === FUNCIONES DE ACTIVIDADES ===
+
+        // Slide 2: Activación
+        function activarConocimiento(btn) {
+            const buttons = btn.parentElement.querySelectorAll('button');
+            buttons.forEach(b => {
+                b.classList.remove('bg-escDarkBlue', 'text-white');
+                b.classList.add('bg-white', 'text-escDarkBlue');
+            });
+            btn.classList.remove('bg-white', 'text-escDarkBlue');
+            btn.classList.add('bg-escDarkBlue', 'text-white');
+            document.getElementById('feedback-activacion').classList.remove('hidden');
+        }
+
+        // Slide 7: Exploración del Plato
+        const dataPlato = {
+            vegetales: {
+                titulo: "Vegetales y Frutas 🥗",
+                texto: "Aportan MUCHAS <b>Vitaminas y Minerales</b>. Son los protectores de nuestro cuerpo. ¡Mientras más colores, mejor!",
+                color: "text-green-600"
+            },
+            proteina: {
+                titulo: "Proteínas 🍗🥚",
+                texto: "Los <b>constructores</b>. Reparan tejidos y crean músculos nuevos. ¡Esenciales para crecer!",
+                color: "text-red-600"
+            },
+            carbos: {
+                titulo: "Carbohidratos 🍚🍞",
+                texto: "La <b>gasolina pura</b>. Dan energía para correr, pensar y jugar. Preferiblemente integrales o de granos.",
+                color: "text-yellow-600"
+            },
+            grasas: {
+                titulo: "Grasas Saludables 🥑🥜",
+                texto: "Nuestro <b>almacén de reserva</b>. Ayudan al cerebro a funcionar rápido y nos protegen del frío.",
+                color: "text-orange-500"
+            }
+        };
+
+        function mostrarExploracion(seccion) {
+            const panel = document.getElementById('panel-exploracion');
+            const data = dataPlato[seccion];
+            panel.innerHTML = `
+                <div class="text-left animate-[fadeIn_0.3s_ease-in-out]">
+                    <h3 class="text-2xl font-bold ${data.color} mb-3">${data.titulo}</h3>
+                    <p class="text-lg text-gray-800 leading-relaxed">${data.texto}</p>
+                </div>
+            `;
+        }
+
+        // Slide 8: Comprensión (Múltiple choice)
+        function verificarComprension(btn, esCorrecto, mensaje) {
+            // Reset de otros botones
+            const parent = btn.parentElement;
+            parent.querySelectorAll('button').forEach(b => {
+                b.classList.remove('border-green-500', 'bg-green-50', 'border-red-500', 'bg-red-50');
+                b.classList.add('border-gray-300');
+            });
+
+            const feedbackBox = document.getElementById('feedback-comprension');
+            feedbackBox.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+
+            if (esCorrecto) {
+                btn.classList.replace('border-gray-300', 'border-green-500');
+                btn.classList.add('bg-green-50');
+                feedbackBox.classList.add('bg-green-100', 'text-green-800');
+            } else {
+                btn.classList.replace('border-gray-300', 'border-red-500');
+                btn.classList.add('bg-red-50');
+                feedbackBox.classList.add('bg-red-100', 'text-red-800');
+            }
+            
+            feedbackBox.innerHTML = mensaje;
+        }
+
+        // Slide 9: Juego Clasificador
+        const itemsJuego = [
+            { icono: '🥑', nombre: 'Aguacate (Grasas)', tipo: 'macro' },
+            { icono: '🍊', nombre: 'Naranja (Vitamina C)', tipo: 'micro' },
+            { icono: '🥩', nombre: 'Carne (Proteína)', tipo: 'macro' }
+        ];
+        let itemActualJuego = 0;
+
+        function actualizarUIJuego() {
+            if (itemActualJuego >= itemsJuego.length) {
+                document.getElementById('juego-final').classList.remove('hidden');
+                return;
+            }
+            const item = itemsJuego[itemActualJuego];
+            document.getElementById('juego-item').innerText = item.icono;
+            document.getElementById('juego-nombre').innerText = item.nombre;
+            
+            // Actualizar dots
+            for(let i=1; i<=3; i++) {
+                const dot = document.getElementById(`dot-${i}`);
+                if(i-1 === itemActualJuego) {
+                    dot.classList.replace('bg-gray-300', 'bg-escDarkBlue');
+                    dot.classList.replace('bg-green-500', 'bg-escDarkBlue');
+                } else if (i-1 < itemActualJuego) {
+                    dot.classList.replace('bg-escDarkBlue', 'bg-green-500');
+                    dot.classList.replace('bg-gray-300', 'bg-green-500');
+                } else {
+                    dot.classList.replace('bg-escDarkBlue', 'bg-gray-300');
+                    dot.classList.replace('bg-green-500', 'bg-gray-300');
+                }
+            }
+        }
+
+        function jugarClasificador(seleccion) {
+            const item = itemsJuego[itemActualJuego];
+            const feedback = document.getElementById('juego-feedback');
+            
+            if (seleccion === item.tipo) {
+                feedback.innerText = "¡Correcto! 👏";
+                feedback.className = "absolute bottom-2 left-0 right-0 text-center font-bold text-lg text-green-600 transition-opacity opacity-100";
+                
+                setTimeout(() => {
+                    feedback.classList.replace('opacity-100', 'opacity-0');
+                    itemActualJuego++;
+                    actualizarUIJuego();
+                }, 1000);
+            } else {
+                feedback.innerText = "¡Ups! Piénsalo de nuevo. 🔄";
+                feedback.className = "absolute bottom-2 left-0 right-0 text-center font-bold text-lg text-red-600 transition-opacity opacity-100";
+                setTimeout(() => {
+                    feedback.classList.replace('opacity-100', 'opacity-0');
+                }, 1500);
+            }
+        }
+
+        function reiniciarJuego() {
+            itemActualJuego = 0;
+            document.getElementById('juego-final').classList.add('hidden');
+            actualizarUIJuego();
+        }
+
+        // Slide 10: Aplicación práctica
+        function verificarCaso(div, esCorrecto) {
+            // Resetear estilos
+            const parent = div.parentElement;
+            parent.querySelectorAll('div').forEach(d => {
+                if(d.classList.contains('border-2')) {
+                    d.classList.remove('border-green-500', 'bg-green-50', 'border-red-500', 'bg-red-50');
+                    d.classList.add('border-transparent');
+                }
+            });
+
+            const fb = document.getElementById('caso-feedback');
+            fb.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+
+            if(esCorrecto) {
+                div.classList.replace('border-transparent', 'border-green-500');
+                div.classList.add('bg-green-50');
+                fb.classList.add('bg-green-100', 'text-green-800');
+                fb.innerHTML = "¡Excelente elección! 🏃‍♂️ La pasta aporta carbohidratos, que llenarán tus músculos de energía para el partido.";
+            } else {
+                div.classList.replace('border-transparent', 'border-red-500');
+                div.classList.add('bg-red-50');
+                fb.classList.add('bg-red-100', 'text-red-800');
+                fb.innerHTML = "¡Espera! 🛑 La ensalada es muy sana por las vitaminas, pero no te dará suficiente energía para correr todo el partido. ¡Intenta con la otra opción!";
+            }
+        }
+
+        // Slide 11: Repaso final
+        function responderRepaso(btn, esCorrecto) {
+            const container = btn.parentElement;
+            // Limpiar otros botones de esta pregunta
+            container.querySelectorAll('button').forEach(b => {
+                b.classList.remove('bg-green-500', 'text-white', 'bg-red-500', 'bg-gray-100', 'text-gray-700');
+                b.classList.add('bg-gray-100', 'text-gray-700');
+            });
+
+            if(esCorrecto) {
+                btn.classList.replace('bg-gray-100', 'bg-green-500');
+                btn.classList.replace('text-gray-700', 'text-white');
+                btn.innerHTML += " ✅";
+            } else {
+                btn.classList.replace('bg-gray-100', 'bg-red-500');
+                btn.classList.replace('text-gray-700', 'text-white');
+                btn.innerHTML += " ❌";
+                setTimeout(() => {
+                    btn.classList.replace('bg-red-500', 'bg-gray-100');
+                    btn.classList.replace('text-white', 'text-gray-700');
+                    btn.innerHTML = btn.innerHTML.replace(" ❌", "");
+                }, 1500);
+            }
+        }
+
+        // Teclado (Flechas) para accesibilidad web (opcional, ayuda en desktop)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+    </script>
+</body>
+</html>
